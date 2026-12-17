@@ -52,8 +52,12 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#foundations .playing-card').count(), 1, 'an ace should move to an empty foundation');
 
     const foundationCard = page.locator('#foundations .playing-card').first();
-    await foundationCard.click({ position: { x: 5, y: 5 } });
-    await page.locator('#freecells .pile').first().click();
+    const sourceBox = await foundationCard.boundingBox();
+    const targetBox = await page.locator('#freecells .pile').first().boundingBox();
+    await page.mouse.move(sourceBox.x + 5, sourceBox.y + 5);
+    await page.mouse.down();
+    await page.mouse.move(targetBox.x + targetBox.width / 2, targetBox.y + targetBox.height / 2, { steps: 6 });
+    await page.mouse.up();
     assert.equal(await page.locator('#freecells .playing-card').count(), 1, 'a foundation card should be selectable and movable back to a free cell');
     assert.equal(await page.locator('#foundations .playing-card').count(), 0, 'moving a foundation card must remove it from its foundation');
 
