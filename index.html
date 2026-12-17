@@ -1,78 +1,38 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#102f29">
-  <meta name="description" content="CardFortune — FreeCell skill challenges">
-  <title>CardFortune — FreeCell</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d25"><meta name="description" content="CardFortune — تحديات FreeCell">
+<title>CardFortune | FreeCell</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="CardFortune home"><span class="brand-mark">♠</span><span>Card<span>Fortune</span></span></a>
-      <div class="top-actions"><span class="demo-pill"><i></i> وضع تجريبي</span><button class="avatar" aria-label="الملف الشخصي">م</button></div>
-    </header>
-
-    <main>
-      <section id="lobby" class="view active">
-        <div class="welcome">
-          <div><p class="eyebrow">مرحباً بعودتك</p><h1>العب بذكاء. <em>تصدّر النتائج.</em></h1><p class="muted">تحديات FreeCell بمهارة وتخطيط.</p></div>
-          <div class="balance-card"><span>رصيد تجريبي</span><strong id="walletBalance">$2.00</strong><small>ليس مالاً حقيقياً ولا يقبل السحب</small></div>
-        </div>
-
-        <div class="section-heading"><div><p class="eyebrow">اختر أسلوبك</p><h2>ساحة المنافسة</h2></div><span class="live-tag"><i></i> تجريبي</span></div>
-        <div class="mode-grid">
-          <button class="mode-card featured" data-mode="tournament"><span class="mode-icon">🏆</span><span class="mode-title">البطولات</span><span class="mode-desc">تنافس مع لاعبين على نفس التوزيع</span><span class="mode-link">استكشف البطولات <b>←</b></span></button>
-          <button class="mode-card" data-mode="solo"><span class="mode-icon">🎯</span><span class="mode-title">التحديات الفردية</span><span class="mode-desc">حاول تحقيق أفضل نتيجة ضمن الوقت</span><span class="mode-link">ابدأ تحدياً <b>←</b></span></button>
-        </div>
-
-        <div class="section-heading compact"><div><p class="eyebrow">متاحة الآن</p><h2>جولات تجريبية</h2></div><span class="muted tiny">أرصدة افتراضية</span></div>
-        <div class="challenge-list">
-          <article class="challenge">
-            <div class="challenge-symbol">♣</div><div class="challenge-info"><strong>تحدي المبتدئين</strong><span>فردي · 5 دقائق · توزيع موحّد</span></div><div class="challenge-prize"><small>جائزة افتراضية</small><b>$0.50</b></div><button class="join-btn" data-join="beginner">دخول</button>
-          </article>
-          <article class="challenge">
-            <div class="challenge-symbol gold">♠</div><div class="challenge-info"><strong>بطولة المحترفين</strong><span>جماعي · 10 دقائق · 8 مشاركين</span></div><div class="challenge-prize"><small>جائزة افتراضية</small><b>$1.80</b></div><button class="join-btn" data-join="pro">دخول</button>
-          </article>
-        </div>
-        <div class="notice"><span>ⓘ</span><p>هذه نسخة تجريبية. جميع الأرصدة والجوائز المعروضة افتراضية ولا تمثل أموالاً حقيقية.</p></div>
-      </section>
-
-      <section id="game" class="view">
-        <div class="game-top"><button class="back-btn" id="backLobby">← العودة</button><div class="game-label"><span class="dot"></span> تحدي FreeCell التجريبي</div><button class="icon-btn" id="restartBtn" title="إعادة البدء">↻</button></div>
-        <div class="game-stats"><div><small>الوقت</small><strong id="timer">05:00</strong></div><div><small>الحركات</small><strong id="moveCount">0</strong></div><div><small>إلى الأساس</small><strong id="foundationCount">0 / 52</strong></div><div><small>أفضل نتيجة</small><strong>—</strong></div></div>
-        <div class="board-wrap">
-          <div class="board-top"><div class="pile-group" id="freecells"><div class="pile-label">الخلايا الحرة</div></div><div class="pile-group foundations" id="foundations"><div class="pile-label">الأساسات</div></div></div>
-          <div class="tableau" id="tableau" aria-label="أعمدة الأوراق"></div>
-        </div>
-        <div class="game-controls"><button id="undoBtn" class="secondary-btn">↶ تراجع</button><button id="autoBtn" class="secondary-btn">✦ نقل تلقائي</button><button id="hintBtn" class="secondary-btn">؟ تلميح</button></div>
-        <p class="game-help" id="gameMessage">انقل الأوراق بالتناوب بين الأحمر والأسود وبترتيب تنازلي.</p>
-      </section>
-
-      <section id="wallet" class="view">
-        <div class="page-heading"><p class="eyebrow">حسابك</p><h1>المحفظة</h1><p class="muted">عرض توضيحي بأرصدة غير حقيقية.</p></div>
-        <div class="wallet-hero"><span>إجمالي الرصيد التجريبي</span><strong id="walletPageBalance">$2.00</strong><div class="wallet-split"><span>رصيد المكافآت <b>$2.00</b></span><span>الرصيد المحجوز <b>$0.00</b></span></div></div>
-        <div class="wallet-actions"><button class="primary-btn" id="depositBtn">＋ طلب إيداع تجريبي</button><button class="secondary-btn" id="withdrawBtn">طلب سحب تجريبي</button></div>
-        <div class="section-heading compact"><div><p class="eyebrow">النشاط</p><h2>آخر العمليات</h2></div></div>
-        <div class="empty-state">لا توجد عمليات بعد</div>
-        <div class="notice"><span>ⓘ</span><p>لا يوجد اتصال بشام كاش في هذه النسخة. لن يتم تنفيذ أي تحويل مالي.</p></div>
-      </section>
-
-      <section id="leaderboard" class="view">
-        <div class="page-heading"><p class="eyebrow">نتائج المنافسة</p><h1>لوحة الصدارة</h1><p class="muted">ترتيب توضيحي لبيانات تجريبية.</p></div>
-        <div class="leaderboard-card"><div class="leader-head"><span>المركز</span><span>اللاعب</span><span>النقاط</span><span>الوقت</span></div><div class="leader-row"><b class="rank first">1</b><span>CardMaster</span><strong>520</strong><small>02:41</small></div><div class="leader-row"><b class="rank">2</b><span>FreeCellPro</span><strong>480</strong><small>03:12</small></div><div class="leader-row"><b class="rank">3</b><span>Player_07</span><strong>450</strong><small>03:48</small></div><div class="leader-row you"><b class="rank">—</b><span>أنت</span><strong>—</strong><small>لم تلعب</small></div></div>
-        <div class="notice"><span>ⓘ</span><p>سيتم ربط لوحة الصدارة بنتائج موثقة من الخادم في مرحلة المنافسات.</p></div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav"><button class="nav-item active" data-view="lobby"><span>⌂</span>الرئيسية</button><button class="nav-item" data-view="leaderboard"><span>♛</span>الترتيب</button><button class="nav-item" data-view="wallet"><span>▣</span>المحفظة</button></nav>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="game.js"></script>
-</body>
-</html>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#" aria-label="CardFortune"><span class="brand-mark">♠</span><span>Card<span>Fortune</span></span></a><div class="top-actions"><span class="demo-pill"><i></i> نسخة تجريبية</span><button class="avatar" aria-label="الملف الشخصي">م</button></div></header>
+<main>
+<section id="lobby" class="view active">
+<div class="welcome"><div><p class="eyebrow">مساحة اللعب</p><h1>خطّط لحركتك، <em>واكسب التحدي.</em></h1><p class="muted">FreeCell — لعبة ذكاء وتركيز، كل ورقة تصنع الفرق.</p></div><div class="balance-card"><span>رصيد تجريبي</span><strong id="walletBalance">$2.00</strong><small>رصيد افتراضي فقط</small></div></div>
+<div class="section-heading"><div><p class="eyebrow">ابدأ اللعب</p><h2>اختر تحدّيك</h2></div><span class="live-tag"><i></i> متاح للتجربة</span></div>
+<div class="mode-grid"><button class="mode-card featured" data-mode="solo"><span class="mode-icon">♠</span><span class="mode-title">تحدي FreeCell</span><span class="mode-desc">توزيع جديد، خمس دقائق، وهدف واحد: إكمال الأساسات.</span><span class="mode-link">ابدأ اللعب <b>←</b></span></button><button class="mode-card" data-mode="tournament"><span class="mode-icon">♛</span><span class="mode-title">ساحة البطولات</span><span class="mode-desc">نموذج تجريبي لتحديات اللاعبين والترتيب.</span><span class="mode-link">قريباً <b>←</b></span></button></div>
+<div class="section-heading compact"><div><p class="eyebrow">تحديات مفتوحة</p><h2>اختر مستوى الجولة</h2></div><span class="muted tiny">أرصدة افتراضية</span></div>
+<div class="challenge-list"><article class="challenge"><div class="challenge-symbol">♣</div><div class="challenge-info"><strong>جولة المبتدئين</strong><span>5 دقائق · توزيع عشوائي</span></div><div class="challenge-prize"><small>رسوم تجريبية</small><b>$0.20</b></div><button class="join-btn" data-join="beginner">دخول</button></article><article class="challenge"><div class="challenge-symbol gold">♠</div><div class="challenge-info"><strong>جولة التحدي</strong><span>5 دقائق · حاول تحطيم رقمك</span></div><div class="challenge-prize"><small>رسوم تجريبية</small><b>$0.20</b></div><button class="join-btn" data-join="pro">دخول</button></article></div>
+<div class="notice"><span>ⓘ</span><p>هذه نسخة تجريبية؛ لا توجد أموال حقيقية أو عمليات إيداع وسحب فعلية.</p></div>
+</section>
+<section id="game" class="view">
+<div class="game-top"><button class="back-btn" id="backLobby">← الرئيسية</button><div class="game-label"><span class="dot"></span> FreeCell <small>تحدي فردي</small></div><button class="icon-btn" id="restartBtn" title="توزيع جديد" aria-label="توزيع جديد">↻</button></div>
+<div class="game-stats"><div><small>الوقت المتبقي</small><strong id="timer">05:00</strong></div><div><small>الحركات</small><strong id="moveCount">0</strong></div><div><small>الأوراق المكتملة</small><strong id="foundationCount">0 / 52</strong></div><div><small>الخلايا الفارغة</small><strong id="freeCount">4</strong></div></div>
+<div class="board-shell">
+<div class="board-top"><div class="pile-group"><div class="pile-label">الخلايا الحرة</div><div id="freecells" class="pile-row"></div></div><div class="pile-group foundations"><div class="pile-label">الأساسات</div><div id="foundations" class="pile-row"></div></div></div>
+<div class="tableau" id="tableau" aria-label="أعمدة الأوراق"></div>
+</div>
+<div class="game-controls"><button id="undoBtn" class="secondary-btn">↶ تراجع</button><button id="autoBtn" class="secondary-btn">✦ تلقائي</button><button id="hintBtn" class="secondary-btn">؟ تلميح</button></div>
+<p class="game-help" id="gameMessage">رتّب الأوراق تنازلياً مع التناوب بين الأحمر والأسود. انقل الآس إلى الأساس.</p>
+</section>
+<section id="wallet" class="view"><div class="page-heading"><p class="eyebrow">حسابك</p><h1>المحفظة</h1><p class="muted">أرصدة افتراضية للتجربة فقط.</p></div><div class="wallet-hero"><span>إجمالي الرصيد التجريبي</span><strong id="walletPageBalance">$2.00</strong><div class="wallet-split"><span>الرصيد المتاح <b>$2.00</b></span><span>الرصيد المحجوز <b>$0.00</b></span></div></div><div class="wallet-actions"><button class="primary-btn" id="depositBtn">＋ إيداع تجريبي</button><button class="secondary-btn" id="withdrawBtn">طلب سحب تجريبي</button></div><div class="section-heading compact"><div><p class="eyebrow">النشاط</p><h2>آخر العمليات</h2></div></div><div class="empty-state">لا توجد عمليات بعد</div><div class="notice"><span>ⓘ</span><p>شام كاش غير مربوط بهذه النسخة، ولا يمكن تنفيذ تحويلات مالية.</p></div></section>
+<section id="leaderboard" class="view"><div class="page-heading"><p class="eyebrow">نتائج المنافسة</p><h1>لوحة الصدارة</h1><p class="muted">بيانات توضيحية وليست نتائج لاعبين حقيقيين.</p></div><div class="leaderboard-card"><div class="leader-head"><span>المركز</span><span>اللاعب</span><span>النقاط</span><span>الوقت</span></div><div class="leader-row"><b class="rank first">1</b><span>CardMaster</span><strong>520</strong><small>02:41</small></div><div class="leader-row"><b class="rank">2</b><span>FreeCellPro</span><strong>480</strong><small>03:12</small></div><div class="leader-row"><b class="rank">3</b><span>Player_07</span><strong>450</strong><small>03:48</small></div><div class="leader-row you"><b class="rank">—</b><span>أنت</span><strong>—</strong><small>لم تلعب</small></div></div></section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-view="lobby"><span>⌂</span>الرئيسية</button><button class="nav-item" data-view="leaderboard"><span>♛</span>الترتيب</button><button class="nav-item" data-view="wallet"><span>▣</span>المحفظة</button></nav>
+</div><div class="toast" id="toast" role="status" aria-live="polite"></div><script src="game.js"></script>
+</body></html>
