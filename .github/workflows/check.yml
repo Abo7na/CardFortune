@@ -16,3 +16,9 @@ jobs:
         run: node --check game.js
       - name: Check whitespace
         run: git diff --check
+      - name: Install browser test dependency
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run browser regression checks
+        run: node tests/browser-check.js
