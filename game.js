@@ -34,15 +34,17 @@
   }
   function render(){
     const free=$('freecells'),found=$('foundations'),tableau=$('tableau');free.innerHTML='<div class="pile-label">الخلايا الحرة</div>';found.innerHTML='<div class="pile-label">الأساسات</div>';tableau.innerHTML='';
-    state.free.forEach((c,i)=>{const slot=document.createElement('div');slot.className='pile';slot.dataset.target='free';slot.dataset.index=i;if(c){const el=cardEl(c);slot.append(el)}else slot.innerHTML='<span class="slot-hint">＋</span>';slot.addEventListener('click',()=>targetClick('free',i));free.append(slot)});
+    state.free.forEach((c,i)=>{const slot=document.createElement('div');slot.className='pile';slot.dataset.target='free';slot.dataset.index=i;if(c){const el=cardEl(c);el.addEventListener('click',e=>{e.stopPropagation();selectCard('free',i,0)});slot.append(el)}else slot.innerHTML='<span class="slot-hint">＋</span>';slot.addEventListener('click',()=>targetClick('free',i));free.append(slot)});
     state.foundations.forEach((pile,i)=>{const slot=document.createElement('div');slot.className='pile';slot.dataset.target='foundation';slot.dataset.index=i;const c=pile[pile.length-1];if(c)slot.append(cardEl(c));else slot.innerHTML='<span class="slot-hint">A</span>';slot.addEventListener('click',()=>targetClick('foundation',i));found.append(slot)});
     state.columns.forEach((col,i)=>{const column=document.createElement('div');column.className='column';column.dataset.target='column';column.dataset.index=i;col.forEach((c,j)=>{const el=cardEl(c,(selected&&selected.from==='column'&&selected.index===i&&selected.cardIndex===j)?'selected':'');el.style.top=(j*23)+'px';el.style.zIndex=String(j+1);el.addEventListener('click',e=>{e.stopPropagation();selectCard('column',i,j)});column.append(el)});column.addEventListener('click',()=>targetClick('column',i));tableau.append(column)});
     updateStats();
   }
   function getCard(from,index,cardIndex){return from==='free'?state.free[index]:from==='column'?state.columns[index][cardIndex]:null}
+  function validRun(cards,start){for(let k=start;k<cards.length-1;k++){if(!canStack(cards[k],cards[k+1]))return false}return true}
   function selectCard(from,index,cardIndex){
     if(seconds<=0)return;
     const c=getCard(from,index,cardIndex);if(!c)return;
+    if(from==='column'&&!validRun(state.columns[index],cardIndex)){showMessage('هذا التسلسل غير مرتب؛ اختر ورقة يبدأ بعدها تسلسل صحيح.');return}
     if(selected && selected.from===from && selected.index===index && selected.cardIndex===cardIndex){selected=null;render();return}
     if(from==='column' && cardIndex<state.columns[index].length-1){showMessage('يمكنك نقل تسلسل مرتب، لكن يجب تحديد ورقة يبدأ منها تسلسل صحيح.');}
     selected={from,index,cardIndex,card:c};render();
