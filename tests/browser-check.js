@@ -47,7 +47,10 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#tableau .playing-card').count(), 52, 'a new deal must contain 52 cards');
 
     const ace = page.locator('#tableau .playing-card[aria-label^="A"]').first();
+    const aceIsTopCard = await ace.evaluate(el => el === el.parentElement.lastElementChild);
+    assert.ok(aceIsTopCard, 'the deterministic deal should place an ace on top of a column');
     await ace.click({ position: { x: 5, y: 5 } });
+    assert.equal(await page.locator('#tableau .playing-card.selected').count(), 1, 'tapping the top ace should select it');
     await page.locator('#foundations .pile').first().click();
     assert.equal(await page.locator('#foundations .playing-card').count(), 1, 'an ace should move to an empty foundation');
 
