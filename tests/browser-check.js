@@ -27,6 +27,20 @@ const server = http.createServer((req, res) => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    const suits = ['♠', '♥', '♦', '♣'];
+    const deck = suits.flatMap(suit => Array.from({ length: 13 }, (_, index) => ({ id: suit + (index + 1), rank: index + 1 })));
+    const target = deck.filter(card => card.rank !== 1).concat(deck.filter(card => card.rank === 1));
+    const working = deck.slice();
+    const randomValues = [];
+    for (let i = 51; i > 0; i--) {
+      const j = working.findIndex(card => card.id === target[i].id);
+      randomValues.push((j + 0.25) / (i + 1));
+      [working[i], working[j]] = [working[j], working[i]];
+    }
+    await page.addInitScript(values => {
+      let index = 0;
+      Math.random = () => values[index++] ?? 0;
+    }, randomValues);
     await page.goto('http://127.0.0.1:4173/');
     await page.locator('[data-join="beginner"]').click();
     await page.locator('#game.active').waitFor();
