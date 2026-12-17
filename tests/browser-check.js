@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
       randomValues.push((j + 0.25) / (i + 1));
       [working[i], working[j]] = [working[j], working[i]];
     }
-    await page.addInitScript(`(() => { const values = ${JSON.stringify(randomValues)}; let index = 0; Math.random = () => values[index++] ?? 0; })();`);
+    await page.addInitScript(`(() => { const values = ${JSON.stringify(randomValues)}; let index = 0; Math.random = () => values[index++ % values.length] ?? 0; })();`);
     await page.goto('http://127.0.0.1:4173/');
     await page.locator('[data-join="beginner"]').click();
     await page.locator('#game.active').waitFor();
