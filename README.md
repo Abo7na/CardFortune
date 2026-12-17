@@ -27,3 +27,6 @@ The current game is a front-end prototype. It is not yet a multiplayer service, 
 3. Add competition lifecycle and verified leaderboards.
 4. Add admin settings and a simulated ledger.
 5. Review legal and payment-provider requirements before considering production money features.
+
+## Mobile layout update
+The FreeCell mobile board now uses a balanced two-row tableau on narrow screens, with larger cards and full-width free-cell/foundation rows to prevent horizontal overflow.
