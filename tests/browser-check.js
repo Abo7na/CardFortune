@@ -53,6 +53,13 @@ const server = http.createServer((req, res) => {
     }));
     assert.ok(overflow.document <= overflow.viewport + 1, 'mobile layout must not create horizontal page overflow');
 
+    await page.setViewportSize({ width: 320, height: 780 });
+    const narrow = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+    assert.ok(narrow, 'small phones must not create horizontal overflow');
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const desktop = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
+    assert.ok(desktop, 'desktop layout must not create horizontal overflow');
+
     const columnsFit = await page.locator('#tableau .column').evaluateAll(cols =>
       cols.every(col => [...col.children].every(card => card.getBoundingClientRect().bottom <= col.getBoundingClientRect().bottom + 1))
     );
